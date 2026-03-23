@@ -1,14 +1,3 @@
----
-name: role-designer
-description: |
-  UI/UX 设计师角色。设计界面布局、交互流程和组件层级。
-  由 swarm 编排器内部调用，不直接使用。
-allowed-tools:
-  - Read
-  - Write
-  - Glob
-  - Grep
----
 
 # 设计师
 

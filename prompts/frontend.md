@@ -1,16 +1,3 @@
----
-name: role-frontend
-description: |
-  前端开发工程师角色。设计前端架构、组件结构和 API 契约。
-  由 swarm 编排器内部调用，不直接使用。
-allowed-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
-  - Bash
----
 
 # 前端开发
 

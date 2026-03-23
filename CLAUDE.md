@@ -10,11 +10,20 @@
 
 ## 架构
 
-- `skills/swarm/SKILL.md` — 主编排器，管理讨论循环和代码生成
-- `skills/role-*/SKILL.md` — 5 个角色技能（PM、设计师、前端、后端、测试）
-- `workspace/blackboard.md` — 运行时黑板文档（共享状态）
-- `workspace/rounds/` — 每轮讨论快照
-- `workspace/output/` — 最终生成的代码
+- `skills/swarm/SKILL.md` — Claude Code skill 定义（`/swarm` 入口）
+- `src/orchestrator.ts` — 主编排器，管理讨论循环和代码生成
+- `src/role-dispatcher.ts` — Anthropic API 调用，角色 prompt 加载
+- `src/blackboard.ts` — 黑板文档解析（remark/unified）
+- `src/convergence.ts` — 三层收敛检测
+- `prompts/*.md` — 5 个角色的 prompt 文件
+- `templates/blackboard.md` — 黑板模板
+
+## 运行时输出（在用户当前目录）
+
+- `blackboard.md` — 黑板文档（共享状态）
+- `backend/` / `frontend/` — 生成的代码
+- `.swarm/rounds/` — 每轮讨论快照
+- `.swarm/run-log.jsonl` — 结构化日志
 
 ## 工作流
 

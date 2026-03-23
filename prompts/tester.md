@@ -1,16 +1,3 @@
----
-name: role-tester
-description: |
-  测试工程师角色。定义测试策略、发现边界情况、编写测试用例。
-  由 swarm 编排器内部调用，不直接使用。
-allowed-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
-  - Bash
----
 
 # 测试工程师
 

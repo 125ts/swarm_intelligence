@@ -1,14 +1,3 @@
----
-name: role-pm
-description: |
-  产品经理角色。定义需求、用户故事和功能优先级。
-  由 swarm 编排器内部调用，不直接使用。
-allowed-tools:
-  - Read
-  - Write
-  - Glob
-  - Grep
----
 
 # 产品经理
 

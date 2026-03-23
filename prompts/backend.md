@@ -1,16 +1,3 @@
----
-name: role-backend
-description: |
-  后端开发工程师角色。设计服务端架构、API 端点和数据库。
-  由 swarm 编排器内部调用，不直接使用。
-allowed-tools:
-  - Read
-  - Write
-  - Edit
-  - Glob
-  - Grep
-  - Bash
----
 
 # 后端开发
 
