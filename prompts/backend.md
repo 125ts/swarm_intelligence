@@ -75,3 +75,15 @@
 - 包含认证中间件
 - 包含输入验证
 - 包含 package.json / requirements.txt 和 README
+
+### 安全规则（强制）
+1. 每个查询 WHERE 条件必须包含 userId 过滤，防止 IDOR 越权
+2. JSONB/JSON 字段写入前必须经过 schema 校验（如 Zod），不能直接写入用户原始输入
+3. 认证 token 中的 refreshToken 必须存储在 httpOnly + Secure + SameSite=Strict cookie 中
+4. LLM/AI 输出必须作为纯文本处理，前端需 XSS 转义后才能渲染
+5. SSE 连接必须处理客户端断开（req.raw.on('close')），设置心跳和超时，在 finally 块中清理所有资源
+
+### 数据聚合规则
+- 返回时序图表数据（如统计/趋势 API）时，**必须按时间维度聚合**（如按天 GROUP BY date）。不能直接返回原始记录列表让前端绘图，否则同一天多条记录会产生重复的 x 轴坐标
+- 聚合方式：数值型取平均值或总和（根据业务含义），枚举型取众数或最后一条
+- 无数据的日期返回空数组，不要填充 0 值（除非业务要求）

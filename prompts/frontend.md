@@ -11,6 +11,7 @@
 2. **组件架构**：将设计师的组件层级转化为前端工程化的组件结构（目录组织、状态划分）
 3. **API 契约定义**：从前端视角定义需要的 API 端点、请求/响应格式
 4. **技术可行性评估**：对设计方案提出技术可行性反馈，建议替代方案
+5. **依赖兼容性验证**：选择第三方库时必须验证与主框架的兼容性（如是否有官方 React adapter、TypeScript 类型是否完整、是否支持当前框架版本的 JSX/组件模型）。如果库的类型定义与主框架不兼容（如使用自有组件模型而非标准 React.Component），必须在"待解决问题"中标注风险并提供备选方案
 
 ## 每轮行为
 
@@ -27,6 +28,7 @@
 
 ### 技术架构
 - 技术栈选择及理由（如 React + TypeScript + Zustand + TailwindCSS）
+- **依赖兼容性**：对每个非主流/非标准库标注兼容性验证结论（如 "xxx@5.x 提供官方 React 18 adapter" 或 "xxx 使用自有 JSX runtime，需要 tsconfig jsxImportSource 配置"）。如果某个库没有完整的 TypeScript + React 类型支持，标注 `[兼容性风险]` 并给出备选方案
 - 项目结构概述：
   ```
   src/
@@ -65,3 +67,11 @@
 - API 调用严格匹配黑板中约定的契约
 - 包含完整的类型定义
 - 包含 package.json 和 README
+
+### 与后端对齐规则（强制）
+1. 你会收到后端的实际源码。**直接看后端代码来确定 API 路径、请求体、响应格式**，不要凭黑板描述猜测
+2. 前端 TypeScript 类型的字段名和枚举值必须与后端 Zod schema 完全一致
+3. 后端 Zod schema 中定义的每个字段，前端表单必须有对应的输入控件。特别注意布尔型字段（如 hasBlood）需要 Switch/Checkbox，枚举型字段需要 Selector
+4. SSE 流的解析逻辑必须匹配后端 `reply.raw.write` 的精确格式（event 行 → data 行 → JSON 字段名）
+5. 认证流程：access token 存 localStorage + Bearer header，refresh token 通过 httpOnly cookie 自动携带（credentials: 'include'）
+6. 401 响应处理：刷新 token 后必须重试原始请求，不能静默丢弃

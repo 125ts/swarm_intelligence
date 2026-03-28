@@ -8,26 +8,25 @@
 /swarm 构建一个待办事项应用，支持用户注册登录、任务增删改查、按优先级排序
 ```
 
-## 架构
+## 项目结构
 
-- `skills/swarm/SKILL.md` — Claude Code skill 定义（`/swarm` 入口）
-- `src/orchestrator.ts` — 主编排器，管理讨论循环和代码生成
-- `src/role-dispatcher.ts` — Anthropic API 调用，角色 prompt 加载
-- `src/blackboard.ts` — 黑板文档解析（remark/unified）
-- `src/convergence.ts` — 三层收敛检测
-- `prompts/*.md` — 5 个角色的 prompt 文件
-- `templates/blackboard.md` — 黑板模板
+```
+skills/swarm/SKILL.md   # Claude Code skill 定义（/swarm 入口），包含完整的编排流程
+prompts/*.md            # 5 个角色的 prompt 文件（PM、设计师、前端、后端、测试）
+templates/blackboard.md # 黑板模板
+install.sh              # 安装脚本（复制 skill 到 ~/.claude/skills/swarm/）
+```
 
 ## 运行时输出（在用户当前目录）
 
 - `blackboard.md` — 黑板文档（共享状态）
 - `backend/` / `frontend/` — 生成的代码
 - `.swarm/rounds/` — 每轮讨论快照
-- `.swarm/run-log.jsonl` — 结构化日志
 
 ## 工作流
 
 1. 编排器读取产品描述，创建黑板
 2. 讨论循环（最多 5 轮）：PM → 设计师 → 前端 → 后端 → 测试，每个角色读黑板全文、更新自己区域
 3. 收敛检测：待解决问题归零 → 进入代码生成
-4. 代码生成：后端 → 前端 → 测试 → 验证
+4. 代码生成：后端（含安全规则+聚合规则） → 前端（读后端源码对齐） → 测试（读源码匹配 mock） → 集成审查（7 维度交叉验证）
+5. 编译验证循环：tsc --noEmit（最多 3 轮修复） → npm test（最多 2 轮修复）
